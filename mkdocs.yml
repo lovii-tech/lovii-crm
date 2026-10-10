@@ -1,0 +1,162 @@
+# MkDocs configuration — документация платформы lovii
+# Публикуется на GitHub Actions → GitHub Pages (.github/workflows/pages.yml)
+
+site_name: lovii — платформа ресторанного бизнеса
+site_description: Исследование, аудит аналогов и продуктовые спецификации ресторанной CRM/ERP платформы полного цикла
+site_url: https://lovii-tech.github.io/lovii-crm/
+repo_url: https://github.com/lovii-tech/lovii-crm
+repo_name: lovii-tech/lovii-crm
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  language: ru
+  palette:
+    - scheme: default
+      primary: deep purple
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Тёмная тема
+    - scheme: slate
+      primary: deep purple
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Светлая тема
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.path
+    - toc.follow
+    - search.highlight
+    - content.code.copy
+
+markdown_extensions:
+  - tables
+  - admonition
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          casefold: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+extra:
+  generator: false
+
+extra_javascript:
+  - javascripts/mermaid-theme.js
+
+extra_css:
+  - stylesheets/mermaid-dark.css
+
+nav:
+  - Главная: README.md
+  - "Каталог схем": research/diagram-catalog.md
+  - Резюме и аудит:
+    - Резюме исследования: research/executive-summary.md
+    - Аудит корпуса документации: research/audit-report.md
+    - "Внешний аудит документации":
+      - "Внешний аудит: отчёт": research/audit/report.md
+      - "Внешний аудит: реестр находок": research/audit/register.md
+  - "Академические разборы":
+    - "Сравнение: CRM против ERP": research/crm-vs-erp.md
+    - "Терминология: CRM и ERP": research/terminology-crm-erp.md
+    - "Терминология: франшиза и франчайзинг": research/terminology-franchise.md
+    - "Программа разборов (статус)": research/academic-research-agenda.md
+    - "Разбор 1: управленческий учёт общепита": research/academic/01-management-accounting.md
+    - "Разбор 2: юнит-экономика точки": research/academic/02-unit-economics.md
+    - "Разбор 3: качество сервиса, SERVQUAL и DINESERV": research/academic/03-service-quality.md
+    - "Разбор 4: лояльность и персональные данные": research/academic/04-personal-data-loyalty.md
+    - "Разбор 5: экономика франчайзинга": research/academic/05-franchising-economics.md
+    - "Разбор 6: пищевая безопасность и ХАССП": research/academic/06-food-safety-terminology.md
+    - "Разбор 7: операционный менеджмент, ограничения и очереди": research/academic/07-operations-terminology.md
+    - "Разбор 8: модели ценности гостя (RFM, BG/NBD, CLV)": research/academic/08-clv-models.md
+    - "Разбор 9: инженерия меню": research/academic/09-menu-engineering.md
+    - "Разбор 10: психология ожидания": research/academic/10-waiting-psychology.md
+    - "Разбор 11: принятие технологий персоналом (TAM/UTAUT)": research/academic/11-technology-adoption.md
+    - "Разбор 12: событийная архитектура и CQRS": research/academic/12-event-architecture-cqrs.md
+    - "Разбор 13: качество данных и MDM": research/academic/13-mdm-data-quality.md
+    - "Разбор 14: бережливая кухня (5S, потери)": research/academic/14-lean-kitchen.md
+    - "Разбор 15: текучесть линейного персонала": research/academic/15-staff-turnover.md
+    - "Разбор 16: диффузия инноваций в сетях": research/academic/16-innovation-diffusion.md
+    - "Разбор 17: сравнительное право франчайзинга": research/academic/17-franchise-law-comparative.md
+  - Рынок и архитектура:
+    - Обзор рынка: research/00-market-landscape.md
+    - Референс-архитектура: research/01-reference-architecture.md
+    - Персоны и сценарии (CJM): research/02-personas-cjm.md
+    - Дизайн-система и UI-кит: research/design-system.md
+    - Глоссарий: research/glossary.md
+  - Компоненты:
+    - 01. Касса и фискализация: research/components/01-pos-fiscal.md
+    - 02. Каналы приёма заказов: research/components/02-order-channels.md
+    - 03. Кухня и KDS: research/components/03-kitchen-kds.md
+    - 04. Склад, ТТК, закупки: research/components/04-inventory-procurement.md
+    - 05. Доставка и курьеры: research/components/05-delivery-couriers.md
+    - 06. CRM, лояльность, отзывы: research/components/06-crm-loyalty-feedback.md
+    - 07. Персонал: research/components/07-hr-staff.md
+    - 08. Финансы и аналитика: research/components/08-finance-analytics.md
+    - 09. Франшиза и УК: research/components/09-franchise-network.md
+    - 10. Комплаенс и безопасность: research/components/10-compliance-safety.md
+    - 11. Платформа и интеграции: research/components/11-integration-platform.md
+    - 12. Модель данных: research/components/12-data-model.md
+  - "Технические спецификации (схемы)":
+    - "00. Обзор: контекст и контейнеры": research/specs/00-overview.md
+    - "01. Доменная модель (схемы сущностей)": research/specs/01-domain-model.md
+    - "02. Ключевые процессы (последовательности)": research/specs/02-processes.md
+    - "03. Контракты API и событий": research/specs/03-api-contracts.md
+    - "04. Деплой, офлайн и безопасность": research/specs/04-deployment-offline.md
+  - "Инфраструктура и эксплуатация":
+    - "Банки, онлайн-кассы и ОФД: роли, экономика, лучшие примеры": research/infrastructure/banks-kassa-ofd.md
+    - "Эксплуатация платформы и SLA": research/infrastructure/02-operations-sla.md
+  - "SaaS-платформа":
+    - "Карта платформы: app, crm, erp — один комплекс": research/saas/00-platform-map.md
+    - "Правила и схемы движения информации": research/saas/01-information-flow.md
+    - "Демо-кабинет: роли, мок-данные, отчёты": research/saas/02-demo-cabinet.md
+    - "Сценарии ролей и боли: аудит кабинетов": research/saas/03-role-scenarios.md
+  - "Бизнес: модель и тарифы":
+    - "Финансовая модель платформы": research/business/01-financial-model.md
+    - "Тарифная сетка и ценообразование": research/business/02-pricing.md
+    - "Стратегия выхода на рынок (GTM)": research/business/03-gtm-strategy.md
+    - "План метрик и измерений": research/business/04-metrics-plan.md
+  - "Юридический пакет":
+    - "Юрминимум запуска: состав и статусы": research/legal/01-legal-package.md
+    - "Драфт: политика конфиденциальности и согласия": research/legal/02-privacy-policy-draft.md
+    - "Драфт: оферта программы лояльности": research/legal/03-loyalty-offer-draft.md
+    - "Драфт: пользовательское соглашение (SaaS)": research/legal/04-terms-of-use-draft.md
+    - "Драфт: структура договора концессии": research/legal/05-franchise-contract-outline.md
+  - "Франч-бук":
+    - "Франч-бук lovii (v0)": research/franchise/franchise-book-v0.md
+  - "Пилот":
+    - "Ранбук пилотного среза (приложение + касса + чеки + мини-кабинет)": research/pilot/01-pilot-runbook.md
+  - Аудиты аналогов:
+    - Россия:
+      - iiko: research/competitors/iiko.md
+      - r_keeper: research/competitors/rkeeper.md
+      - Poster POS: research/competitors/poster.md
+      - Quick Resto: research/competitors/quick-resto.md
+      - Saby Presto: research/competitors/saby-presto.md
+      - 1С Общепит/Ресторан: research/competitors/1c.md
+      - Tillypad, Fusion POS, Yuma: research/competitors/ru-smaller.md
+    - Мир:
+      - Toast: research/competitors/toast.md
+      - Lightspeed: research/competitors/lightspeed.md
+      - Square, TouchBistro, Revel: research/competitors/square-touchbistro-revel.md
+      - Middleware доставки: research/competitors/middleware-delivery.md
+      - Гостевые CRM и лояльность: research/competitors/loyalty-crm-vendors.md
+      - Контроль стандартов: research/competitors/audit-standards-vendors.md
+  - Выводы и план:
+    - Разрывы рынка: research/gap-analysis.md
+    - Продуктовый blueprint: research/product-blueprint.md
+  - План реализации:
+    - "План: фазы, вехи, первые 90 дней": research/plan/01-implementation-plan.md
+    - Карта систем (строить/покупать/интегрировать): research/plan/02-systems-roadmap.md
+    - Опорный стек до целевых показателей: research/plan/03-backbone-stack.md

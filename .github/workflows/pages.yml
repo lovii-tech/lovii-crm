@@ -1,9 +1,9 @@
 name: Docs → GitHub Pages
 
-# Собирает документацию (MkDocs Material) и публикует её в корень ветки.
-# Страницы репозитория отдают корень ветки напрямую, поэтому сайт доступен на
-# https://lovii-tech.github.io/lovii-crm/ без изменения настроек репозитория.
-# Файл .nojekyll отключает Jekyll — файлы отдаются как есть.
+# Собирает документацию (MkDocs Material) и публикует её на GitHub Pages
+# через GitHub Actions (без прямого push в main).
+# Для публикации в настройках репозитория нужно выбрать
+# Settings → Pages → Source: GitHub Actions.
 
 on:
   push:
@@ -12,17 +12,25 @@ on:
       - "docs/**"
       - "mkdocs.yml"
       - ".github/workflows/pages.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "mkdocs.yml"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  build-and-publish:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -39,18 +47,22 @@ jobs:
       - name: Build docs
         run: mkdocs build
 
-      - name: Publish built site to branch root
-        run: |
-          # убираем ранее сгенерированные файлы сайта в корне (но не исходники)
-          rm -rf index.html 404.html assets javascripts stylesheets search research sitemap.xml sitemap.xml.gz
-          cp -r site/. .
-          touch .nojekyll
-          git config user.name "lovii docs bot"
-          git config user.email "lovii-docs-bot@users.noreply.github.com"
-          git add -A -- index.html 404.html assets javascripts stylesheets search research sitemap.xml sitemap.xml.gz .nojekyll
-          if ! git diff --cached --quiet; then
-            git commit -m "docs(site): publish built documentation"
-            git push
-          else
-            echo "Site unchanged — nothing to publish."
-          fi
+      - name: Disable Jekyll processing
+        run: touch site/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
